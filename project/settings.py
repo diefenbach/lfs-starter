@@ -65,9 +65,8 @@ else:
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
 INSTALLED_APPS = [
-    # The theme comes first, so its templates win over those of LFS and the add-ons.
-    "lfs_theme",
-    # Django apps, LFS, and the add-ons LFS needs
+    # Your own theme goes here, before LFS_APPS, so its templates win over LFS's default theme.
+    # Django apps, LFS with its default theme, and the add-ons LFS needs
     *LFS_APPS,
     # Standard add-ons
     "lfs_canonical",

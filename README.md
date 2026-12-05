@@ -22,8 +22,8 @@ pages. Without `POSTGRES_DB` the shop uses SQLite (`db.sqlite3`).
 
 ## What is included
 
-- **django-lfs** with the add-ons it needs: portlets, reviews, postal, contact form, order numbers.
-- **lfs-theme**, the default theme, with its URLs under `theme/`. Templates in `templates/` override it for your shop.
+- **django-lfs** with its default theme and the add-ons it needs: portlets, reviews, postal, contact form, order
+  numbers. Templates in `templates/` override the theme for your shop.
 - **lfs-canonical**.
 - Optional extras, combinable (`uv sync --extra paypal --extra gtm`):
   - `postgres`: PostgreSQL; the search then ignores accents.
@@ -60,5 +60,5 @@ settings themselves (price calculators, units, criteria, ...) are in `project/se
 
 ## License
 
-BSD (django-lfs, lfs-theme). The management interface bundles TinyMCE under GPL-2.0-or-later; see the django-lfs
+BSD (django-lfs). The management interface bundles TinyMCE under GPL-2.0-or-later; see the django-lfs
 README.

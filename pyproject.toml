@@ -5,8 +5,7 @@ description = "A new LFS shop: Django project with django-lfs, the default theme
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "django-lfs>=1.0,<2",
-    "lfs-theme>=1.0,<2",
+    "django-lfs>=1.6,<2",
     "lfs-canonical>=1.0,<2",
     "python-dotenv>=1.0,<2",
 ]
