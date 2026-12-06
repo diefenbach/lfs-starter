@@ -125,7 +125,6 @@ USE_I18N = True
 USE_TZ = True
 
 SITE_ID = 1
-SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "static"
