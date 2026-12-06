@@ -125,7 +125,6 @@ USE_I18N = True
 USE_TZ = True
 
 SITE_ID = 1
-SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "static"
@@ -209,6 +208,7 @@ STRIPE_SHOP_NAME = os.environ.get("STRIPE_SHOP_NAME", "LFS")
 
 # Reviews (django-reviews)
 REVIEWS_MODELS = ["catalog.product"]
+REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 REVIEWS_SHOW_PREVIEW = False
 REVIEWS_IS_NAME_REQUIRED = False
 REVIEWS_IS_EMAIL_REQUIRED = False
