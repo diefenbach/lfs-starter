@@ -38,8 +38,10 @@ if not SECRET_KEY:
         raise ImproperlyConfigured("Set DJANGO_SECRET_KEY (or DJANGO_DEBUG=true for local development).")
     SECRET_KEY = "django-insecure-local-development-only"
 
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-if DEBUG and set(ALLOWED_HOSTS) - {"localhost", "127.0.0.1", "[::1]"}:
+# 0.0.0.0 is what `runserver 0.0.0.0:8000` (e.g. in Docker) links to; that Host header only comes from this machine.
+LOCAL_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"]
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", ",".join(LOCAL_HOSTS))
+if DEBUG and set(ALLOWED_HOSTS) - {*LOCAL_HOSTS, "[::1]"}:
     # Debug pages show code and settings, and the development key above would be live: never for a public host.
     # This also catches a .env copied from .env.example that ended up on the server.
     raise ImproperlyConfigured(
